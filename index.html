@@ -151,74 +151,73 @@
       padding: 8px 0 26px;
     }
 
-    .hero-cover{
+    .hero-cover {
       position: relative;
-      min-height: 72vh;
+      min-height: 100vh;
+      /* tela cheia */
       display: flex;
       align-items: flex-end;
-      padding: 28px 22px;
+      padding: 36px 28px;
       background-image: url("hero.jpg");
       background-size: cover;
       background-position: center;
-      border-radius: var(--radius);
       overflow: hidden;
     }
 
+
     /* camada escura para leitura do texto */
-    .hero-overlay{
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(24,51,12,.78) 0%,
-        rgba(24,51,12,.45) 40%,
-        rgba(24,51,12,.15) 70%,
-        rgba(24,51,12,.05) 100%
-      );
+      background: linear-gradient(to top,
+          rgba(24, 51, 12, .78) 0%,
+          rgba(24, 51, 12, .45) 40%,
+          rgba(24, 51, 12, .15) 70%,
+          rgba(24, 51, 12, .05) 100%);
     }
 
     /* conteúdo sobre a imagem */
-    .hero-content{
+    .hero-content {
       position: relative;
       max-width: 620px;
       color: var(--paper);
     }
 
-    .hero-cover .kicker{
-      color: rgba(255,250,223,.85);
+    .hero-cover .kicker {
+      color: rgba(255, 250, 223, .85);
     }
 
-    .hero-cover h1{
+    .hero-cover h1 {
       color: var(--paper);
     }
 
-    .hero-cover .sub{
-      color: rgba(255,250,223,.88);
+    .hero-cover .sub {
+      color: rgba(255, 250, 223, .88);
     }
 
     /* botões no hero */
-    .hero-cover .btn{
-      border-color: rgba(255,250,223,.85);
+    .hero-cover .btn {
+      border-color: rgba(255, 250, 223, .85);
       color: var(--paper);
     }
 
-    .hero-cover .btn:hover{
-      background: rgba(255,250,223,.12);
+    .hero-cover .btn:hover {
+      background: rgba(255, 250, 223, .12);
     }
 
-    .hero-cover .btn.primary{
+    .hero-cover .btn.primary {
       background: var(--paper);
       color: var(--ink);
       border-color: var(--paper);
     }
 
-    .hero-cover .btn.primary:hover{
-      background: rgba(255,250,223,.92);
+    .hero-cover .btn.primary:hover {
+      background: rgba(255, 250, 223, .92);
     }
 
     /* mobile */
-    @media (max-width: 680px){
-      .hero-cover{
+    @media (max-width: 680px) {
+      .hero-cover {
         min-height: 78vh;
         padding: 22px 18px;
       }
@@ -503,7 +502,7 @@
           </div>
         </div>
       </section>
-   
+
       <section class="section" id="sobre-nos" aria-label="Sobre nós">
         <div class="section-title">
           <h2>Sobre nós</h2>
