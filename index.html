@@ -76,6 +76,75 @@
       border-bottom: 1px solid var(--line);
     }
 
+    /* HEADER sobre a capa */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 14px 0;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    /* enquanto está no topo (sobre o hero): cria um "scrim" escuro */
+    .site-header.on-hero {
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, .55) 0%,
+          rgba(0, 0, 0, .22) 55%,
+          rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Quando rolar, vira sólido e legível */
+    .site-header.is-solid {
+      background: rgba(255, 250, 223, .92);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Alinha e dá altura consistente */
+    .site-header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* ====== Estilo do header SOBRE O HERO (claro) ====== */
+    .site-header.on-hero .btn {
+      border-color: rgba(255, 250, 223, .85);
+      color: rgba(255, 250, 223, .92);
+      background: transparent;
+    }
+
+    .site-header.on-hero .btn:hover {
+      background: rgba(255, 250, 223, .12);
+    }
+
+    .site-header.on-hero .btn.primary {
+      background: rgba(255, 250, 223, .92);
+      color: rgba(24, 51, 12, .95);
+      border-color: rgba(255, 250, 223, .92);
+    }
+
+    /* Logo no hero: força ficar claro (funciona bem em PNG/SVG escuro) */
+    .site-header.on-hero .brand img {
+      filter: brightness(0) invert(1);
+      opacity: .95;
+    }
+
+    /* Espaço no topo para o header fixo não cobrir conteúdo do hero */
+    .hero-cover {
+      padding-top: 92px;
+      /* ajuste fino: 80–110 se precisar */
+    }
+
+    /* Ajustes para o conteúdo do header dentro da capa */
+    .site-header .brand-fallback span {
+      color: rgba(24, 51, 12, .75);
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -153,11 +222,12 @@
 
     .hero-cover {
       position: relative;
+      padding-top: 92px;
+      /* ajusta se o header ficar maior/menor */
+      width: 100vw;
       min-height: 100vh;
-      /* tela cheia */
       display: flex;
       align-items: flex-end;
-      padding: 36px 28px;
       background-image: url("hero.jpg");
       background-size: cover;
       background-position: center;
@@ -165,7 +235,7 @@
     }
 
 
-    /* camada escura para leitura do texto */
+    /* overlay */
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -174,6 +244,18 @@
           rgba(24, 51, 12, .45) 40%,
           rgba(24, 51, 12, .15) 70%,
           rgba(24, 51, 12, .05) 100%);
+    }
+
+    .hero-cover .wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 64px;
+      /* respiro inferior */
+    }
+
+    .hero-content {
+      max-width: 720px;
+      color: var(--paper);
     }
 
     /* conteúdo sobre a imagem */
@@ -410,8 +492,9 @@
 </head>
 
 <body>
-  <div class="wrap">
-    <header>
+
+  <header class="site-header" aria-label="Topo do site">
+    <div class="wrap">
       <div class="brand" aria-label="Marca">
         <!-- Coloque um arquivo "logo.png" na raiz do repositório -->
         <img src="logo.png" alt="aquele álbum [fotografias]"
@@ -431,129 +514,130 @@
           WhatsApp
         </a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero hero-cover" aria-label="Apresentação">
-        <div class="hero-overlay"></div>
+  <section class="hero hero-cover" aria-label="Apresentação">
+    <div class="hero-overlay"></div>
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="kicker">
+          <span class="dot" aria-hidden="true"></span>
+          Atendimento em <strong>Londrina</strong> e no mundo
+        </div>
 
-        <div class="hero-content">
-          <div class="kicker">
-            <span class="dot" aria-hidden="true"></span>
-            Atendimento em <strong>Londrina</strong> e no mundo
-          </div>
+        <h1>Viva e deixe que nossa fotografia cuide de cada memória</h1>
 
-          <h1>Viva e deixe que nossa fotografia cuide de cada memória</h1>
+        <p class="sub">
+          Casamentos, ensaios e histórias de famílias registradas
+          Uma passagem no tempo, para reviver cada momento.
+        </p>
 
-          <p class="sub">
-            Casamentos, ensaios e histórias de famílias registradas
-            Uma passagem no tempo, para reviver cada momento.
+        <div class="hero-actions">
+          <a class="btn primary" id="btnWhatsHero" href="#" target="_blank" rel="noopener">
+            Conversar no WhatsApp
+          </a>
+          <a class="btn" id="btnInstagramHero" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
+            rel="noopener">
+            Ver no Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section" aria-label="Serviços">
+      <div class="section-title">
+        <h2>Serviços</h2>
+        <p>Fotografia de verdade</p>
+      </div>
+
+      <div class="cols">
+        <div class="box">
+          <h3>Casamentos</h3>
+          <p>
+            Coberturas fotográficas essenciais ou coleções de momentos,
+            de forma documental e autêntica.
           </p>
-
-          <div class="hero-actions">
-            <a class="btn primary" id="btnWhatsHero" href="#" target="_blank" rel="noopener">
-              Conversar no WhatsApp
-            </a>
-            <a class="btn" id="btnInstagramHero" href="https://www.instagram.com/aquelealbumfotografias/"
-              target="_blank" rel="noopener">
-              Ver no Instagram
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-label="Serviços">
-        <div class="section-title">
-          <h2>Serviços</h2>
-          <p>Fotografia de verdade</p>
-        </div>
-
-        <div class="cols">
-          <div class="box">
-            <h3>Casamentos</h3>
-            <p>
-              Coberturas fotográficas essenciais ou coleções de momentos,
-              de forma documental e autêntica.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3> Civil & Eventos de Família</h3>
-            <p>
-              Casamento civil, aniversários, batizados e encontros de família —
-              passagens para reviver os melhores momentos de suas vidas.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3>Ensaios Fotográficos</h3>
-            <p>
-              Ensaios externos ou em estúdio, individuais, casal ou família.
-              Direção leve, harmoniosa e fotografias com intenção.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3>Álbuns Fotográficos</h3>
-            <p>
-              Álbuns pensados como objeto de memória —
-              diagramação cuidadosa, materiais selecionados e acabamento premium.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="sobre-nos" aria-label="Sobre nós">
-        <div class="section-title">
-          <h2>Sobre nós</h2>
-          <p>Fotografia como memória, não como produto.</p>
         </div>
 
         <div class="box">
+          <h3> Civil & Eventos de Família</h3>
           <p>
-            <strong>Aquele Álbum</strong> nasceu da vontade de fotografar com mais calma,
-            mais intenção e menos excesso.
-          </p>
-
-          <p>
-            Acreditamos que a fotografia não é sobre quantidade,
-            mas sobre presença — estar atento ao que acontece,
-            ao que se sente e ao que merece ser lembrado.
-          </p>
-
-          <p>
-            Nosso trabalho é registrar histórias reais,
-            de forma documental, dando espaço
-            para que as coisas aconteçam como são.
-          </p>
-
-          <p>
-            Seja em um casamento, um ensaio ou um encontro de família,
-            pensamos cada trabalho como um futuro álbum:
-            algo para ser revisto com o tempo, com afeto e significado.
+            Casamento civil, aniversários, batizados e encontros de família —
+            passagens para reviver os melhores momentos de suas vidas.
           </p>
         </div>
-      </section>
 
-      <section class="cta" aria-label="Chamada">
-        <div>
-          <strong>Gostaria de um orçamento e disponibilidade agora?</strong>
-          <span>Nos chame no WhatsApp.</span>
+        <div class="box">
+          <h3>Ensaios Fotográficos</h3>
+          <p>
+            Ensaios externos ou em estúdio, individuais, casal ou família.
+            Direção leve, harmoniosa e fotografias com intenção.
+          </p>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="btn primary" id="btnWhatsCta" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn" id="btnInstagramCta" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
-            rel="noopener">Instagram</a>
+
+        <div class="box">
+          <h3>Álbuns Fotográficos</h3>
+          <p>
+            Álbuns pensados como objeto de memória —
+            diagramação cuidadosa, materiais selecionados e acabamento premium.
+          </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <footer>
-        <div>© <span id="year"></span> aquele álbum [fotografias]</div>
-        <div>LONDRINA • PR</div>
-      </footer>
+    <section class="section" id="sobre-nos" aria-label="Sobre nós">
+      <div class="section-title">
+        <h2>Sobre nós</h2>
+        <p>Fotografia como memória, não como produto.</p>
+      </div>
 
-    </main>
-  </div>
+      <div class="box">
+        <p>
+          <strong>Aquele Álbum</strong> nasceu da vontade de fotografar com mais calma,
+          mais intenção e menos excesso.
+        </p>
+
+        <p>
+          Acreditamos que a fotografia não é sobre quantidade,
+          mas sobre presença — estar atento ao que acontece,
+          ao que se sente e ao que merece ser lembrado.
+        </p>
+
+        <p>
+          Nosso trabalho é registrar histórias reais,
+          de forma documental, dando espaço
+          para que as coisas aconteçam como são.
+        </p>
+
+        <p>
+          Seja em um casamento, um ensaio ou um encontro de família,
+          pensamos cada trabalho como um futuro álbum:
+          algo para ser revisto com o tempo, com afeto e significado.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta" aria-label="Chamada">
+      <div>
+        <strong>Gostaria de um orçamento e disponibilidade agora?</strong>
+        <span>Nos chame no WhatsApp.</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" id="btnWhatsCta" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" id="btnInstagramCta" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
+          rel="noopener">Instagram</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> aquele álbum [fotografias]</div>
+      <div>LONDRINA • PR</div>
+    </footer>
+
+  </main>
 
   <script>
     // ====== CONFIGURE AQUI ======
@@ -575,6 +659,21 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const header = document.querySelector(".site-header");
+
+    function updateHeader() {
+      if (!header) return;
+
+      const y = window.scrollY;
+      header.classList.toggle("is-solid", y > 10);
+      header.classList.toggle("on-hero", y <= 10);
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+
   </script>
 </body>
 
