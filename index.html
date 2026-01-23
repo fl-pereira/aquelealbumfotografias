@@ -151,7 +151,7 @@
       padding: 8px 0 26px;
     }
 
-    .hero-cover{
+    .hero-cover {
       position: relative;
       min-height: 72vh;
       display: flex;
@@ -165,60 +165,58 @@
     }
 
     /* camada escura para leitura do texto */
-    .hero-overlay{
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(24,51,12,.78) 0%,
-        rgba(24,51,12,.45) 40%,
-        rgba(24,51,12,.15) 70%,
-        rgba(24,51,12,.05) 100%
-      );
+      background: linear-gradient(to top,
+          rgba(24, 51, 12, .78) 0%,
+          rgba(24, 51, 12, .45) 40%,
+          rgba(24, 51, 12, .15) 70%,
+          rgba(24, 51, 12, .05) 100%);
     }
 
     /* conteúdo sobre a imagem */
-    .hero-content{
+    .hero-content {
       position: relative;
       max-width: 620px;
       color: var(--paper);
     }
 
-    .hero-cover .kicker{
-      color: rgba(255,250,223,.85);
+    .hero-cover .kicker {
+      color: rgba(255, 250, 223, .85);
     }
 
-    .hero-cover h1{
+    .hero-cover h1 {
       color: var(--paper);
     }
 
-    .hero-cover .sub{
-      color: rgba(255,250,223,.88);
+    .hero-cover .sub {
+      color: rgba(255, 250, 223, .88);
     }
 
     /* botões no hero */
-    .hero-cover .btn{
-      border-color: rgba(255,250,223,.85);
+    .hero-cover .btn {
+      border-color: rgba(255, 250, 223, .85);
       color: var(--paper);
     }
 
-    .hero-cover .btn:hover{
-      background: rgba(255,250,223,.12);
+    .hero-cover .btn:hover {
+      background: rgba(255, 250, 223, .12);
     }
 
-    .hero-cover .btn.primary{
+    .hero-cover .btn.primary {
       background: var(--paper);
       color: var(--ink);
       border-color: var(--paper);
     }
 
-    .hero-cover .btn.primary:hover{
-      background: rgba(255,250,223,.92);
+    .hero-cover .btn.primary:hover {
+      background: rgba(255, 250, 223, .92);
     }
 
     /* mobile */
-    @media (max-width: 680px){
-      .hero-cover{
+    @media (max-width: 680px) {
+      .hero-cover {
         min-height: 78vh;
         padding: 22px 18px;
       }
@@ -502,55 +500,57 @@
             </p>
           </div>
         </div>
+      </section>
 
-        <section class="section" id="sobre-nos" aria-label="Sobre nós">
-          <div class="section-title">
-            <h2>Sobre nós</h2>
-            <p>Fotografia como memória, não como produto.</p>
-          </div>
+      <section class="section" id="sobre-nos" aria-label="Sobre nós">
+        <div class="section-title">
+          <h2>Sobre nós</h2>
+          <p>Fotografia como memória, não como produto.</p>
+        </div>
 
-          <div class="box">
-            <p>
-              <strong>aquele álbum</strong> nasceu da vontade de fotografar com mais calma,
-              mais intenção e menos excesso.
-            </p>
+        <div class="box">
+          <p>
+            <strong>aquele álbum</strong> nasceu da vontade de fotografar com mais calma,
+            mais intenção e menos excesso.
+          </p>
 
-            <p>
-              Acreditamos que a fotografia não é sobre quantidade,
-              mas sobre presença — estar atento ao que acontece,
-              ao que se sente e ao que merece ser lembrado.
-            </p>
+          <p>
+            Acreditamos que a fotografia não é sobre quantidade,
+            mas sobre presença — estar atento ao que acontece,
+            ao que se sente e ao que merece ser lembrado.
+          </p>
 
-            <p>
-              Nosso trabalho é registrar histórias reais,
-              com direção leve quando necessário e espaço
-              para que as coisas aconteçam como são.
-            </p>
+          <p>
+            Nosso trabalho é registrar histórias reais,
+            com direção leve quando necessário e espaço
+            para que as coisas aconteçam como são.
+          </p>
 
-            <p>
-              Seja em um casamento, um ensaio ou um encontro de família,
-              pensamos cada trabalho como um futuro álbum:
-              algo para ser revisto com o tempo, com afeto e significado.
-            </p>
-          </div>
-        </section>
+          <p>
+            Seja em um casamento, um ensaio ou um encontro de família,
+            pensamos cada trabalho como um futuro álbum:
+            algo para ser revisto com o tempo, com afeto e significado.
+          </p>
+        </div>
+      </section>
 
-        <section class="cta" aria-label="Chamada">
-          <div>
-            <strong>Quer orçamento e disponibilidade agora?</strong>
-            <span>Me chama no WhatsApp com: <em>data + cidade + tipo de evento + duração</em>.</span>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a class="btn primary" id="btnWhatsCta" href="#" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn" id="btnInstagramCta" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
-              rel="noopener">Instagram</a>
-          </div>
-        </section>
+      <section class="cta" aria-label="Chamada">
+        <div>
+          <strong>Quer orçamento e disponibilidade agora?</strong>
+          <span>Me chama no WhatsApp com: <em>data + cidade + tipo de evento + duração</em>.</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" id="btnWhatsCta" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" id="btnInstagramCta" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
+            rel="noopener">Instagram</a>
+        </div>
+      </section>
 
-        <footer>
-          <div>© <span id="year"></span> aquele álbum [fotografias]</div>
-          <div>LONDRINA • PR</div>
-        </footer>
+      <footer>
+        <div>© <span id="year"></span> aquele álbum [fotografias]</div>
+        <div>LONDRINA • PR</div>
+      </footer>
+
     </main>
   </div>
 
