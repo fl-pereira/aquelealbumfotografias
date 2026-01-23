@@ -66,6 +66,21 @@
       padding: 34px 18px 80px;
     }
 
+    /* Ícones dos serviços */
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-title .icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      opacity: .9;
+    }
+
+
     /* topo */
     header {
       display: flex;
@@ -376,6 +391,68 @@
       font-size: 13px;
     }
 
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .service-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .service-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .service-title .icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      opacity: .85;
+    }
+
+    .service-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    /* Desktop: duas colunas, mas ainda editorial */
+    @media (min-width: 840px) {
+      .services-list {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 28px;
+        row-gap: 10px;
+      }
+
+      .service-item {
+        border-top: 0;
+        border-bottom: 0;
+        /* remove todas as linhas por padrão */
+        padding: 18px 0;
+      }
+
+      /* linha apenas nos dois primeiros (linha de cima) */
+      .service-item:nth-child(1),
+      .service-item:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
     .cols {
       display: grid;
       grid-template-columns: 1fr;
@@ -384,10 +461,10 @@
     }
 
     .box {
-      padding: 16px 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .35);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
 
     .box h3 {
@@ -553,36 +630,60 @@
         <p>Fotografia de verdade</p>
       </div>
 
-      <div class="cols">
-        <div class="box">
-          <h3>Casamentos</h3>
-          <p>
-            Coberturas fotográficas essenciais ou coleções de momentos,
-            de forma documental e autêntica.
+      <div class="services-list">
+        <div class="service-item">
+          <h3 class="service-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 2v4M8 2v4M2 11h20" />
+            </svg>
+            Casamentos
+          </h3>
+          <p class="service-desc">
+            Coberturas fotográficas essenciais ou coleções de momentos, de forma documental e autêntica.
           </p>
         </div>
 
-        <div class="box">
-          <h3> Civil & Eventos de Família</h3>
-          <p>
-            Casamento civil, aniversários, batizados e encontros de família —
-            passagens para reviver os melhores momentos de suas vidas.
+        <div class="service-item">
+          <h3 class="service-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Civil & Eventos de Família
+          </h3>
+          <p class="service-desc">
+            Casamento civil, aniversários, batizados e encontros de família — passagens para reviver os melhores
+            momentos.
           </p>
         </div>
 
-        <div class="box">
-          <h3>Ensaios Fotográficos</h3>
-          <p>
-            Ensaios externos ou em estúdio, individuais, casal ou família.
-            Direção leve, harmoniosa e fotografias com intenção.
+        <div class="service-item">
+          <h3 class="service-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            Ensaios Fotográficos
+          </h3>
+          <p class="service-desc">
+            Ensaios externos ou em estúdio, individuais, casal ou família. Direção leve e fotografias com intenção.
           </p>
         </div>
 
-        <div class="box">
-          <h3>Álbuns Fotográficos</h3>
-          <p>
-            Álbuns pensados como objeto de memória —
-            diagramação cuidadosa, materiais selecionados e acabamento premium.
+        <div class="service-item">
+          <h3 class="service-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M4 4v15.5" />
+              <path d="M20 4v16" />
+            </svg>
+            Álbuns Fotográficos
+          </h3>
+          <p class="service-desc">
+            Álbuns como objeto de memória — diagramação cuidadosa, materiais selecionados e acabamento premium.
           </p>
         </div>
       </div>
