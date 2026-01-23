@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>aquele álbum [fotografias] — Fotografia em Londrina e no mundo</title>
+  <meta name="description"
+    content="Fotografia de casamentos, civil e eventos familiares em Londrina e região. Atendimento direto pelo WhatsApp e portfólio no Instagram." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://github.com/fl-pereira/aquelealbumfotografias" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="aquele álbum [fotografias] — Fotografia em Londrina" />
+  <meta property="og:description"
+    content="Casamentos, civil e eventos familiares. Fale no WhatsApp e veja o Instagram." />
+  <meta property="og:url" content="https://github.com/fl-pereira/aquelealbumfotografias" />
+  <!-- Opcional: coloque og.jpg na raiz e descomente -->
+  <!-- <meta property="og:image" content="https://SEU_USUARIO.github.io/SEU_REPOSITORIO/og.jpg" /> -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      /* BRAND */
+      --ink: #18330C;
+      /* verde escuro */
+      --olive: #596C30;
+      /* oliva */
+      --paper: #FFFADF;
+      /* off-white */
+      --line: rgba(24, 51, 12, .18);
+      --muted: rgba(24, 51, 12, .72);
+
+      --radius: 18px;
+      --max: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      text-rendering: geometricPrecision;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 34px 18px 80px;
+    }
+
+    /* topo */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 220px;
+    }
+
+    .brand img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-fallback strong {
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .brand-fallback span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* botões (editorial: menos “app”) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      font-weight: 650;
+      font-size: 14px;
+      transition: transform .12s ease, background .12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(89, 108, 48, .10);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .btn.primary:hover {
+      background: rgba(24, 51, 12, .92);
+    }
+
+    main {
+      padding-top: 28px;
+    }
+
+    /* hero */
+    .hero {
+      padding: 8px 0 26px;
+    }
+
+    .hero-cover{
+      position: relative;
+      min-height: 72vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px 22px;
+      background-image: url("hero.jpg");
+      background-size: cover;
+      background-position: center;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* camada escura para leitura do texto */
+    .hero-overlay{
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(24,51,12,.78) 0%,
+        rgba(24,51,12,.45) 40%,
+        rgba(24,51,12,.15) 70%,
+        rgba(24,51,12,.05) 100%
+      );
+    }
+
+    /* conteúdo sobre a imagem */
+    .hero-content{
+      position: relative;
+      max-width: 620px;
+      color: var(--paper);
+    }
+
+    .hero-cover .kicker{
+      color: rgba(255,250,223,.85);
+    }
+
+    .hero-cover h1{
+      color: var(--paper);
+    }
+
+    .hero-cover .sub{
+      color: rgba(255,250,223,.88);
+    }
+
+    /* botões no hero */
+    .hero-cover .btn{
+      border-color: rgba(255,250,223,.85);
+      color: var(--paper);
+    }
+
+    .hero-cover .btn:hover{
+      background: rgba(255,250,223,.12);
+    }
+
+    .hero-cover .btn.primary{
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .hero-cover .btn.primary:hover{
+      background: rgba(255,250,223,.92);
+    }
+
+    /* mobile */
+    @media (max-width: 680px){
+      .hero-cover{
+        min-height: 78vh;
+        padding: 22px 18px;
+      }
+    }
+
+
+    .kicker {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .18px;
+      margin-bottom: 12px;
+    }
+
+    .kicker .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* seções */
+    .section {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 800;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .box {
+      padding: 16px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .35);
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bullet {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      margin-top: 6px;
+      flex: 0 0 10px;
+      background: rgba(89, 108, 48, .12);
+    }
+
+    .cta {
+      margin-top: 26px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(89, 108, 48, .35);
+      background: rgba(89, 108, 48, .08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta strong {
+      font-size: 15px;
+    }
+
+    .cta span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 840px) {
+      .cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+
+  <!-- Schema LocalBusiness (SEO local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "aquele álbum [fotografias]",
+    "telephone": "+5543991265943",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Londrina",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "areaServed": ["Londrina", "Brasil"],
+    "url": "https://github.com/fl-pereira/aquelealbumfotografias",
+    "sameAs": ["https://www.instagram.com/aquelealbumfotografias/"]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="Marca">
+        <!-- Coloque um arquivo "logo.png" na raiz do repositório -->
+        <img src="logo.png" alt="aquele álbum [fotografias]"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';" />
+        <div class="brand-fallback" id="brandFallback" style="display:none;">
+          <strong>aquele álbum</strong>
+          <span>[fotografias] • Londrina</span>
+        </div>
+      </div>
+
+      <nav class="actions" aria-label="Ações">
+        <a class="btn" id="btnInstagramTop" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
+          rel="noopener">
+          Instagram
+        </a>
+        <a class="btn primary" id="btnWhatsTop" href="#" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-cover" aria-label="Apresentação">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            Atendimento em <strong>Londrina</strong> e no mundo
+          </div>
+
+          <h1>Viva e deixe que nossa fotografia cuide de cada memória</h1>
+
+          <p class="sub">
+            Casamentos, ensaios e histórias de família registradas
+            Uma passagem no tempo, para reviver cada momento.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" id="btnWhatsHero" href="#" target="_blank" rel="noopener">
+              Chamar no WhatsApp
+            </a>
+            <a class="btn" id="btnInstagramHero" href="https://www.instagram.com/aquelealbumfotografias/"
+              target="_blank" rel="noopener">
+              Ver no Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Serviços">
+        <div class="section-title">
+          <h2>Serviços</h2>
+          <p>O essencial, bem feito.</p>
+        </div>
+
+        <div class="cols">
+          <div class="box">
+            <h3>Casamentos</h3>
+            <p>
+              Coberturas sob medida — da cerimônia ao final da festa,
+              com registro natural e direção quando precisa.
+            </p>
+          </div>
+
+          <div class="box">
+            <h3>Civil & Eventos de Família</h3>
+            <p>
+              Casamento civil, aniversários, batizados e encontros de família —
+              fotografias verdadeiras, sem exageros.
+            </p>
+          </div>
+
+          <div class="box">
+            <h3>Ensaios Fotográficos</h3>
+            <p>
+              Ensaios externos ou em estúdio, individuais, casal ou família.
+              Direção leve, tempo tranquilo e fotografias com intenção.
+            </p>
+          </div>
+
+          <div class="box">
+            <h3>Álbuns Fotográficos</h3>
+            <p>
+              Álbuns pensados como objeto de memória —
+              diagramação cuidadosa, materiais selecionados e acabamento de qualidade.
+            </p>
+          </div>
+        </div>
+
+        <section class="section" id="sobre-nos" aria-label="Sobre nós">
+          <div class="section-title">
+            <h2>Sobre nós</h2>
+            <p>Fotografia como memória, não como produto.</p>
+          </div>
+
+          <div class="box">
+            <p>
+              <strong>aquele álbum</strong> nasceu da vontade de fotografar com mais calma,
+              mais intenção e menos excesso.
+            </p>
+
+            <p>
+              Acreditamos que a fotografia não é sobre quantidade,
+              mas sobre presença — estar atento ao que acontece,
+              ao que se sente e ao que merece ser lembrado.
+            </p>
+
+            <p>
+              Nosso trabalho é registrar histórias reais,
+              com direção leve quando necessário e espaço
+              para que as coisas aconteçam como são.
+            </p>
+
+            <p>
+              Seja em um casamento, um ensaio ou um encontro de família,
+              pensamos cada trabalho como um futuro álbum:
+              algo para ser revisto com o tempo, com afeto e significado.
+            </p>
+          </div>
+        </section>
+
+        <section class="cta" aria-label="Chamada">
+          <div>
+            <strong>Quer orçamento e disponibilidade agora?</strong>
+            <span>Me chama no WhatsApp com: <em>data + cidade + tipo de evento + duração</em>.</span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" id="btnWhatsCta" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" id="btnInstagramCta" href="https://www.instagram.com/aquelealbumfotografias/" target="_blank"
+              rel="noopener">Instagram</a>
+          </div>
+        </section>
+
+        <footer>
+          <div>© <span id="year"></span> aquele álbum [fotografias]</div>
+          <div>LONDRINA • PR</div>
+        </footer>
+    </main>
+  </div>
+
+  <script>
+    // ====== CONFIGURE AQUI ======
+    const WHATS_NUMBER = "5543991265943"; // exemplo: "5543999999999"
+    const WHATS_MESSAGE = "Olá! Gostaria de um orçamento."; // mensagem inicial
+    const INSTAGRAM_URL = "https://www.instagram.com/aquelealbumfotografias/";
+    // ============================
+
+    const waLink = `https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(WHATS_MESSAGE)}`;
+
+    ["btnWhatsTop", "btnWhatsHero", "btnWhatsCta"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = waLink;
+    });
+
+    ["btnInstagramTop", "btnInstagramHero", "btnInstagramCta"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = INSTAGRAM_URL;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
