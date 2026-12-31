@@ -24,19 +24,18 @@ em {font-weight:normal;color:#865038}
 .print {position:absolute;width:14%;height:auto;bottom:-5%;left:41%;border:9px solid #fffdf8;box-shadow:3px 12px 25px #30241030;transform:rotate(-7deg)}
 #valores {padding:clamp(85px,9vw,160px) 5% 6vw;text-align:center}
 #valores p {max-width:620px;margin:24px auto 38px}
-table {border-spacing:0;margin:auto;width:100%;max-width:1100px;table-layout:fixed}
-th,td {padding:17px 8px;border-bottom:1px solid #ccc8b9}
-th {font-weight:400}
-tbody th {text-align:left}
-thead th {font:clamp(22px,2.5vw,42px) Georgia;letter-spacing:-.03em;padding:24px 0}
-thead th:first-child {font:600 11px Arial;text-align:left;text-transform:uppercase;letter-spacing:.14em}
-th:first-child {width:30%}
-strong {display:block;font:500 17px Arial;margin-top:12px;letter-spacing:0}
-tr>:nth-child(3) {background:#eae7da}
-thead th:nth-child(3) {background:#354530;color:#fffdf6}
-td {font-size:19px}
-td span {color:#676458}
-.gallery {display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:1.3vw;align-items:center;padding:3vw 5% 8vw}
+.plans {display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;margin:auto;text-align:left;border-block:1px solid #bbbba9}
+article {padding:36px clamp(20px,2.5vw,44px);display:flex;flex-direction:column}
+article:nth-child(2) {background:#344430;color:#fffaf0}
+h3 {font-size:clamp(32px,3vw,44px)}
+.price {font:normal 26px Georgia;letter-spacing:-.02em;display:block;margin-top:12px}
+#valores article p {margin:22px 0;text-align:left}
+article a {margin-top:auto;padding-top:15px;border-top:1px solid #999b86;font-weight:bold;font-size:14px}
+article a:hover,.social a:hover {text-decoration:underline;text-underline-offset:4px}
+.social {text-align:center;padding:32px 12px 6vw}
+.social a {display:block;width:fit-content;margin:auto;padding:7px}
+.social .family {font:italic clamp(25px,3vw,40px) Georgia;letter-spacing:-.035em;color:#83472e}
+.gallery {display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:1.3vw;align-items:center;padding:1vw 5% 0}
 .gallery img {height:36vw}
 .gallery img:nth-child(2) {height:45vw}
 #pagamento,footer {display:grid;grid-template-columns:1fr 1fr;align-items:center}
@@ -61,14 +60,16 @@ footer p {margin-top:26px;font-size:14px}
  .intro {padding:54px 0 42px}
  h1 {font-size:14vw;margin:12px 0}
  .button {margin-top:24px}
- #valores {padding:58px 3%}
+ #valores {padding:48px 4%}
  #valores p {padding:0 4%;font-size:15px;margin:0 auto 28px}
- th,td {padding:15px 2px;font-size:14px}
- thead th {font-size:clamp(15px,4.4vw,24px);padding:15px 0}
- thead th:first-child {font-size:9px;letter-spacing:.07em}
- tbody th {font-size:13px;line-height:1.35;overflow-wrap:anywhere}
- strong {font-size:clamp(11px,3vw,16px)}
- .gallery {padding:0 0 12vw;gap:4px}
+ .plans {display:block}
+ article {display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:22px 5%}
+ .price {margin:0;font-size:23px}
+ h3 {font-size:30px}
+ #valores article p,article a {grid-column:1/-1;margin:0;padding:0;max-width:none}
+ article a {width:fit-content;padding:10px 0;border:0;text-decoration:underline;text-underline-offset:4px}
+ .social {padding:24px 0 40px}
+ .gallery {padding:0;gap:4px}
  .gallery img {height:47vw}
  .gallery img:nth-child(2) {height:58vw}
  #pagamento>div,footer div {padding:48px 7%;width:100%}
@@ -81,17 +82,20 @@ h1 {font-size:6.7vw}
 .extras>div {padding:6vw;flex:1}
 .extras img {width:35%;object-fit:cover}
 .options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:30px;margin-top:28px}
-article {border-top:1px solid #999887;padding-top:22px}
-h3 {font-size:30px;margin-bottom:16px}
-article strong {font:26px Georgia}
+.extra {border-top:1px solid #999887;padding-top:22px}
+.extra h3 {font-size:30px;margin-bottom:16px}
+.extra strong {font:26px Georgia}
 #adicionais {background:#faf7ef}
 #pagamento.plain,footer.plain {display:block}
 .plain>div {max-width:920px;margin:auto;padding:70px 6%}
 ul {padding:0;list-style:none}
 li {padding:16px 0;border-top:1px solid #ffffff55}
 .page-7 header>img {object-position:center 80%}
-.page-0 tr>:nth-child(3),.plans-2 tr>:nth-child(3) {background:transparent;color:inherit}
-.page-0 thead th:not(:first-child),.plans-2 thead th:not(:first-child) {background:#354530;color:white}
+@media(min-width:801px){
+ .page-8 .plans,.page-0 .plans {grid-template-columns:repeat(2,1fr)}
+ .page-0 article:nth-child(4) {background:#344430;color:#fffaf0}
+ .page-0 article:nth-child(n+3) {border-top:1px solid #aaa997}
+}
 @media(max-width:800px){
  h1 {font-size:12vw}
  .extras {flex-direction:column-reverse}
@@ -101,11 +105,9 @@ li {padding:16px 0;border-top:1px solid #ffffff55}
  nav:has(.links a:nth-child(4)) .brand {margin:auto}
  nav .links:last-child {display:flex;gap:2.6vw}
  .links a {font-size:clamp(9px,2.5vw,11px)}
- .plans-4 th:first-child {width:26%}
- .plans-4 thead th:not(:first-child) {font-size:clamp(12px,3.4vw,22px)}
- .plans-4 td,.plans-4 tbody th {font-size:12px}
- .plans-4 strong {font-size:clamp(10px,2.8vw,15px)}
- .plans-4 th {padding-inline:0}
+ .page-0 article:nth-child(4) {background:#344430;color:#fffaf0}
+ .plans h3 {font-size:clamp(24px,7.5vw,30px)}
+ .plans .price {font-size:clamp(19px,5.7vw,23px)}
  .page-6 header>img {object-position:center 46%}
 }
 </style></head>
@@ -114,8 +116,25 @@ li {padding:16px 0;border-top:1px solid #ffffff55}
 <header><img src="capa.jpg" alt=""><div class="intro"><small>Aquele Álbum Fotografias</small>
 <h1>Casamento civil</h1><a class="button" href="#valores">Comparar pacotes ↓</a></div><img class="print" src="portfolio1.jpg" alt=""></header>
 <main><section id="valores"><h2>Compare os <em>pacotes</em></h2>
- <p>Entrega na nuvem com acesso por seis meses.</p><table class="plans-3"><thead><tr><th scope="col">Cobertura</th><th scope="col">Essencial<strong>R$ 495</strong></th><th scope="col">Ideal<strong>R$ 895</strong></th><th scope="col">Coleção<strong>R$ 1.695</strong></th></tr></thead><tbody><tr><th scope="row">Horas de cobertura</th><td>2</td><td>4</td><td>4</td></tr><tr><th scope="row">Fotógrafos</th><td>1</td><td>1</td><td>2</td></tr><tr><th scope="row">Miniálbum de 30 páginas</th><td><span>Não</span></td><td><span>Não</span></td><td>Sim</td></tr></tbody></table>
- <p>Ideal e Coleção incluem fotografias em alta resolução.</p></section><div class="gallery"><img loading="lazy" src="portfolio2.jpg" alt=""><img loading="lazy" src="portfolio3.jpg" alt=""><img loading="lazy" src="portfolio4.jpg" alt=""></div></main>
+ <p>Entrega na nuvem com acesso por seis meses.</p><div class="plans"><article>
+<h3>Essencial</h3><strong class="price">R$ 495</strong>
+<p><b>Duas horas</b> com um fotógrafo.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Casamento%20civil%20%E2%80%94%20Essencial%20(R%24%20495)." aria-label="Consultar Essencial pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article>
+<article>
+<h3>Ideal</h3><strong class="price">R$ 895</strong>
+<p><b>Quatro horas</b> com um fotógrafo. Fotos em alta resolução.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Casamento%20civil%20%E2%80%94%20Ideal%20(R%24%20895)." aria-label="Consultar Ideal pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article>
+<article>
+<h3>Coleção</h3><strong class="price">R$ 1.695</strong>
+<p><b>Quatro horas</b> com <b>dois fotógrafos</b>. Fotos em alta resolução e <b>miniálbum de 30 páginas</b>.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20Casamento%20civil%20%E2%80%94%20Cole%C3%A7%C3%A3o%20(R%24%201.695)." aria-label="Consultar Coleção pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article></div></section><div class="gallery"><img loading="lazy" src="portfolio2.jpg" alt=""><img loading="lazy" src="portfolio3.jpg" alt=""><img loading="lazy" src="portfolio4.jpg" alt=""></div><div class="social">
+<small>Mais fotos no Instagram</small>
+<a class="family" href="https://www.instagram.com/aquele.albumfamilias/" target="_blank" rel="noopener">@aquele.albumfamilias ↗</a>
+<a href="https://www.instagram.com/aquelealbumfotografias/" target="_blank" rel="noopener">@aquelealbumfotografias ↗</a>
+</div></main>
 <footer class="" id="contato"><div><h2>Vamos <em>conversar?</em></h2>
 <a class="button" href="https://wa.me/5543991265943?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20a%20proposta%20de%20Casamento%20civil.">Chamar no WhatsApp ↗</a>
-<p>@aquelealbumfotografias</p></div><img loading="lazy" src="portfolio5.jpg" alt=""></footer></body></html>
+<p><a href="https://www.instagram.com/aquele.albumfamilias/" target="_blank" rel="noopener">@aquele.albumfamilias ↗</a></p></div><img loading="lazy" src="portfolio5.jpg" alt=""></footer></body></html>
