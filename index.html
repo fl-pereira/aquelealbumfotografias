@@ -33,7 +33,7 @@ em {color:#874931}
 #portfolio {padding:clamp(60px,7vw,120px) 5%;text-align:center}
 .grid {display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:2vw;margin:52px auto 38px;max-width:1550px}
 figure img {height:auto;aspect-ratio:4/5}
-figure:nth-child(2) img {aspect-ratio:2/3}
+.grid figure:nth-child(2) img {aspect-ratio:2/3}
 figcaption {font:italic 26px Georgia;padding-top:14px}
 .strip {display:grid;grid-template-columns:1fr 1fr;gap:2vw;max-width:930px;margin:0 auto 50px}
 .strip img {aspect-ratio:5/4;object-position:center 38%}
@@ -57,8 +57,8 @@ footer a:first-of-type {font-weight:bold}
  .button {margin-top:22px}
  h2 {font-size:40px}
  .grid {grid-template-columns:1fr 1fr;margin:32px 0 22px;gap:22px 12px}
- figure:nth-child(2) {grid-column:1/-1;grid-row:1}
- figure:nth-child(2) img {aspect-ratio:5/4;object-position:center 38%}
+ .grid figure:nth-child(2) {grid-column:1/-1;grid-row:1}
+ .grid figure:nth-child(2) img {aspect-ratio:5/4;object-position:center 38%}
  figcaption {font-size:20px;padding-top:9px}
  .strip {gap:12px;margin-bottom:38px}
  .strip img {aspect-ratio:4/5}
