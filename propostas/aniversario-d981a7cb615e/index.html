@@ -28,19 +28,18 @@ em {font-weight:normal;color:#865038}
 .print {position:absolute;width:14%;height:auto;bottom:-5%;left:41%;border:9px solid #fffdf8;box-shadow:3px 12px 25px #30241030;transform:rotate(-7deg)}
 #valores {padding:clamp(85px,9vw,160px) 5% 6vw;text-align:center}
 #valores p {max-width:620px;margin:24px auto 38px}
-table {border-spacing:0;margin:auto;width:100%;max-width:1100px;table-layout:fixed}
-th,td {padding:17px 8px;border-bottom:1px solid #ccc8b9}
-th {font-weight:400}
-tbody th {text-align:left}
-thead th {font:clamp(22px,2.5vw,42px) Georgia;letter-spacing:-.03em;padding:24px 0}
-thead th:first-child {font:600 11px Arial;text-align:left;text-transform:uppercase;letter-spacing:.14em}
-th:first-child {width:30%}
-strong {display:block;font:500 17px Arial;margin-top:12px;letter-spacing:0}
-tr>:nth-child(3) {background:#eae7da}
-thead th:nth-child(3) {background:#354530;color:#fffdf6}
-td {font-size:19px}
-td span {color:#676458}
-.gallery {display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:1.3vw;align-items:center;padding:3vw 5% 8vw}
+.plans {display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;margin:auto;text-align:left;border-block:1px solid #bbbba9}
+article {padding:36px clamp(20px,2.5vw,44px);display:flex;flex-direction:column}
+article:nth-child(2) {background:#344430;color:#fffaf0}
+h3 {font-size:clamp(32px,3vw,44px)}
+.price {font:normal 26px Georgia;letter-spacing:-.02em;display:block;margin-top:12px}
+#valores article p {margin:22px 0;text-align:left}
+article a {margin-top:auto;padding-top:15px;border-top:1px solid #999b86;font-weight:bold;font-size:14px}
+article a:hover,.social a:hover {text-decoration:underline;text-underline-offset:4px}
+.social {text-align:center;padding:32px 12px 6vw}
+.social a {display:block;width:fit-content;margin:auto;padding:7px}
+.social .family {font:italic clamp(25px,3vw,40px) Georgia;letter-spacing:-.035em;color:#83472e}
+.gallery {display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:1.3vw;align-items:center;padding:1vw 5% 0}
 .gallery img {height:36vw}
 .gallery img:nth-child(2) {height:45vw}
 #pagamento,footer {display:grid;grid-template-columns:1fr 1fr;align-items:center}
@@ -65,14 +64,16 @@ footer p {margin-top:26px;font-size:14px}
  .intro {padding:54px 0 42px}
  h1 {font-size:14vw;margin:12px 0}
  .button {margin-top:24px}
- #valores {padding:58px 3%}
+ #valores {padding:48px 4%}
  #valores p {padding:0 4%;font-size:15px;margin:0 auto 28px}
- th,td {padding:15px 2px;font-size:14px}
- thead th {font-size:clamp(15px,4.4vw,24px);padding:15px 0}
- thead th:first-child {font-size:9px;letter-spacing:.07em}
- tbody th {font-size:13px;line-height:1.35;overflow-wrap:anywhere}
- strong {font-size:clamp(11px,3vw,16px)}
- .gallery {padding:0 0 12vw;gap:4px}
+ .plans {display:block}
+ article {display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:22px 5%}
+ .price {margin:0;font-size:23px}
+ h3 {font-size:30px}
+ #valores article p,article a {grid-column:1/-1;margin:0;padding:0;max-width:none}
+ article a {width:fit-content;padding:10px 0;border:0;text-decoration:underline;text-underline-offset:4px}
+ .social {padding:24px 0 40px}
+ .gallery {padding:0;gap:4px}
  .gallery img {height:47vw}
  .gallery img:nth-child(2) {height:58vw}
  #pagamento>div,footer div {padding:48px 7%;width:100%}
@@ -89,28 +90,41 @@ footer p {margin-top:26px;font-size:14px}
 <img src="154.jpg" alt="Pais beijando a filha na mesa do bolo">
 <div class="intro"><small>Fotografia de família</small>
 <h1>Aniversário</h1>
-<p>Da chegada ao parabéns.</p>
+<p>Retratos de família e a hora do parabéns.</p>
 <a class="button" href="#valores">Comparar pacotes ↓</a></div>
 <img class="print" src="144.jpg" alt="Aniversariante de vestido rosa entre flores">
 </header>
 <main>
 <section id="valores">
 <h2>Compare os <em>pacotes</em></h2>
-<p>Todos incluem retratos protocolares e o momento do parabéns. Você recebe as fotos em alta resolução na nuvem, com acesso por seis meses.</p>
-<table aria-label="Preços e cobertura de aniversário">
-<thead><tr><th scope="col">Cobertura</th><th scope="col">Essencial<strong>R$ 495</strong></th><th scope="col">Narrativa<strong>R$ 645</strong></th><th scope="col">Jornada<strong>R$ 1.245</strong></th></tr></thead>
-<tbody>
-<tr><th scope="row">Retratos e parabéns</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
-<tr><th scope="row">Chegada dos convidados</th><td><span>Não</span></td><td>Sim</td><td>Sim</td></tr>
-<tr><th scope="row">Ensaio pré-aniversário</th><td><span>Não</span></td><td><span>Não</span></td><td>Sim</td></tr>
-<tr><th scope="row">Fotógrafos</th><td>1</td><td>1</td><td>2</td></tr>
-</tbody>
-</table>
+<p>Todos os pacotes incluem os retratos protocolares e o parabéns. As fotos ficam disponíveis em alta resolução na nuvem por seis meses.</p>
+<div class="plans">
+<article>
+<h3>Essencial</h3><strong class="price">R$ 495</strong>
+<p>Um fotógrafo para os <b>retratos e o parabéns</b>.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20uma%20data%20para%20o%20pacote%20Essencial%20de%20anivers%C3%A1rio." aria-label="Consultar o pacote Essencial pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article>
+<article>
+<h3>Narrativa</h3><strong class="price">R$ 645</strong>
+<p>Tudo do Essencial, mais a <b>chegada dos convidados</b>. Um fotógrafo acompanha a festa.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20uma%20data%20para%20o%20pacote%20Narrativa%20de%20anivers%C3%A1rio." aria-label="Consultar o pacote Narrativa pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article>
+<article>
+<h3>Jornada</h3><strong class="price">R$ 1.245</strong>
+<p>Toda a cobertura do Narrativa com <b>dois fotógrafos</b> na festa e um <b>ensaio pré-aniversário</b>.</p>
+<a href="https://wa.me/5543991265943?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20uma%20data%20para%20o%20pacote%20Jornada%20de%20anivers%C3%A1rio." aria-label="Consultar o pacote Jornada pelo WhatsApp">Consultar no WhatsApp ↗</a>
+</article>
+</div>
 </section>
 <div class="gallery">
 <img src="167.jpg" loading="lazy" alt="Criança brincando com balões ao ar livre">
 <img src="164.jpg" loading="lazy" alt="Família levantando o bebê na festa">
 <img src="170.jpg" loading="lazy" alt="Retrato de família no parque">
+</div>
+<div class="social">
+<small>Mais fotos no Instagram</small>
+<a class="family" href="https://www.instagram.com/aquele.albumfamilias/" target="_blank" rel="noopener">@aquele.albumfamilias ↗</a>
+<a href="https://www.instagram.com/aquelealbumfotografias/" target="_blank" rel="noopener">@aquelealbumfotografias ↗</a>
 </div>
 <section id="pagamento">
 <img src="157.jpg" loading="lazy" alt="Família reunida à mesa do bolo">
@@ -124,7 +138,7 @@ footer p {margin-top:26px;font-size:14px}
 <div><h2>Quando é <em>a festa?</em></h2>
 Envie a data e o pacote que você tem em mente.<br>
 <a class="button" href="https://wa.me/5543991265943?text=Ol%C3%A1%21%20Quero%20consultar%20uma%20data%20para%20um%20anivers%C3%A1rio.">Consultar pelo WhatsApp ↗</a>
-<p>@aquelealbumfotografias</p></div>
+<p><a href="https://www.instagram.com/aquele.albumfamilias/" target="_blank" rel="noopener">@aquele.albumfamilias ↗</a></p></div>
 <img src="capa.jpg" loading="lazy" alt="Mãe e criança juntas na comemoração">
 </footer>
 </body></html>
